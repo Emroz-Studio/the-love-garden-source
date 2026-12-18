@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17251d" />
+    <title>The Love Garden</title>
+  </head>
+  <body>
+    <main id="app">
+      <dialog id="welcome-dialog" aria-labelledby="welcome-title">
+        <div class="welcome-content">
+          <div class="welcome-eyebrow"><span></span> An interactive garden by Emróz</div>
+          <h1 id="welcome-title">The Love<br /><em>Garden</em></h1>
+          <p class="welcome-lead">A living world of words, light and nature. Wander through a rose woven in languages of love.</p>
+          <button id="enter-garden" class="welcome-enter" type="button">Explore the garden <span aria-hidden="true">↗</span></button>
+          <div class="welcome-details">
+            <div><strong>01</strong><span>Words that bloom</span></div>
+            <div><strong>02</strong><span>Day &amp; night worlds</span></div>
+            <div><strong>03</strong><span>Rainwater retreat</span></div>
+          </div>
+          <p class="welcome-invite">Have a perspective or an idea? <a href="https://www.instagram.com/emroz_softwarehouse/" target="_blank" rel="noopener noreferrer">Tell us on Instagram</a> and we’ll build it.</p>
+          <div class="welcome-credit"><img src="/assets/emroz-software-house.png" alt="" /><span>Emróz Software House</span><a href="https://github.com/Emroz-Studio/the-love-garden-source" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+        </div>
+      </dialog>
+      <div id="scene" aria-label="Interactive 3D garden with a rose, stream and palace"></div>
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.35">
+              <path d="M24 25C10 24 9 13 14 10c7-1 11 7 10 15Z"/>
+              <path d="M24 25C13 13 19 5 24 4c6 3 10 12 0 21Z"/>
+              <path d="M24 25c14-1 15-12 10-15-7-1-11 7-10 15Z"/>
+              <path d="M24 25v17m0-7c-6-1-10-4-11-8 6 0 10 3 11 8Zm0 3c6-1 10-4 11-8-6 0-10 3-11 8Z"/>
+            </g>
+          </svg>
+          <div><div class="brand-name">The Love Garden</div><div class="brand-caption">A living world</div></div>
+        </div>
+        <div class="time-panel" aria-label="Garden lighting">
+          <div class="time-options" role="group" aria-label="Time of day">
+            <button type="button" data-time="0" aria-pressed="true"><span aria-hidden="true">☼</span> Day</button>
+            <button type="button" data-time="0.5" aria-pressed="false"><span aria-hidden="true">◒</span> Dusk</button>
+            <button type="button" data-time="1" aria-pressed="false"><span aria-hidden="true">☾</span> Night</button>
+          </div>
+          <button id="audio-toggle" class="audio-toggle" type="button" aria-pressed="false">♫ Sound off</button>
+          <button id="audio-settings" class="cycle" type="button" aria-label="Audio settings" title="Audio settings">⚙</button>
+          <button id="cycle" class="cycle" type="button" aria-pressed="true" title="Toggle automatic day and night cycle" aria-label="Automatic day and night cycle">↻</button>
+        </div>
+      </header>
+      <a class="studio-credit" href="https://www.instagram.com/emroz_softwarehouse/" target="_blank" rel="noopener noreferrer" aria-label="Emróz Software House on Instagram">
+        <img src="/assets/emroz-software-house.png" alt="" />
+        <span>Built by <strong>Emróz Software House</strong></span>
+      </a>
+      <section class="location" aria-label="Current location">
+        <div class="location-kicker"><span class="location-line"></span><span id="location-index">01 / Meadow</span></div>
+        <h1 id="location-name">Rose Meadow</h1>
+        <p id="location-description">A rose woven from words, waiting to bloom.</p>
+        <button id="sit-bench" class="seat-button" type="button" hidden>Sit on the bench</button>
+        <div id="tree-tools" hidden>
+          <label for="tree-slider">Tree viewpoint <output id="tree-angle" for="tree-slider">Front · 0°</output></label>
+          <input id="tree-slider" type="range" min="0" max="360" step="1" value="0" />
+          <button id="leave-tree" type="button">Back to garden</button>
+        </div>
+        <div id="sunflower-tools" hidden>
+          <button id="sunflower-zoom-out" aria-label="Zoom out">−</button>
+          <button id="sunflower-zoom-in" aria-label="Zoom in">+</button>
+          <button id="leave-sunflower">Back to garden</button>
+        </div>
+        <div id="rose-tools" hidden>
+          <button aria-label="Previous petal" id="prev-petal">‹</button>
+          <select id="rose-language" aria-label="Rose language"></select>
+          <button aria-label="Next petal" id="next-petal">›</button>
+          <button aria-label="Zoom out" id="zoom-out">−</button>
+          <button aria-label="Zoom in" id="zoom-in">+</button>
+          <button id="leave-rose">Back to meadow</button>
+        </div>
+      </section>
+      <nav class="bottom-bar" aria-label="Garden controls">
+        <div class="movement-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="hint-text">Move</span><span class="divider"></span><span class="hint-text desktop-hint">Drag to look · Scroll to walk</span></div>
+        <div class="actions">
+          <button id="fireworks" type="button" class="action-button">✧ <span>Fireworks</span></button>
+          <button id="words" type="button" class="action-button" aria-label="Explore the words">文 <span>Words</span></button>
+          <button id="bloom" type="button" class="action-button">↺ <span>Replay bloom</span></button>
+          <button id="places" type="button" class="action-button">⌖ <span>Places</span></button>
+          <button id="about" type="button" class="action-button">ⓘ <span>About</span></button>
+          <button id="help" type="button" class="action-button">? <span>Controls</span></button>
+        </div>
+      </nav>
+      <div class="touch-controls" aria-label="Touch movement controls">
+        <button data-move="w" aria-label="Move forward">↑</button>
+        <div><button data-move="a" aria-label="Move left">←</button><button data-move="s" aria-label="Move backward">↓</button><button data-move="d" aria-label="Move right">→</button></div>
+      </div>
+      <dialog id="words-dialog" aria-labelledby="words-title">
+        <form method="dialog">
+          <button class="close" aria-label="Close words">×</button>
+          <h2 id="words-title">Words of love</h2>
+          <p id="words-caption">Expressions woven into the rose. Wording can vary by speaker and context.</p>
+          <label class="word-search">Find a language
+            <input id="word-search" type="search" placeholder="Search languages or phrases" autocomplete="off" />
+          </label>
+          <div id="word-count" class="sr-only" aria-live="polite"></div>
+          <ul id="words-list" class="words-list" aria-describedby="words-caption"></ul>
+          <button class="done" type="submit">Back to the garden</button>
+        </form>
+      </dialog>
+      <dialog id="places-dialog" aria-labelledby="places-title">
+        <form method="dialog">
+          <button class="close" aria-label="Close places">×</button>
+          <h2 id="places-title">Garden places</h2>
+          <p>Visit a place or walk there from the meadow.</p>
+          <div class="place-list">
+            <button type="button" data-place="meadow"><strong>Rose Meadow</strong><span>The living rose</span></button>
+            <button type="button" data-place="rose"><strong>Word Rose</strong><span>Follow the words from stem to bloom</span></button>
+            <button type="button" data-place="water"><strong>Water Garden</strong><span>Along the stream</span></button>
+            <button type="button" data-place="lily"><strong>Water Lily</strong><span>Watch a bud open up close</span></button>
+            <button type="button" data-place="sunflower"><strong>Sunflower Grove</strong><span>Follow the sun with a flower of words</span></button>
+            <button type="button" data-place="tree"><strong>Blossom Tree</strong><span>Rotate around the flowering canopy</span></button>
+            <button type="button" data-place="bench"><strong>Rainwater Bench</strong><span>Take a seat beside the lake</span></button>
+            <button type="button" data-place="palace"><strong>Sunlit Palace</strong><span>Inside the colonnade</span></button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="controls-dialog" aria-labelledby="controls-title">
+        <form method="dialog">
+          <button class="close" aria-label="Close controls">×</button>
+          <h2 id="controls-title">Explore the garden</h2>
+          <p>Walk through the meadow, cross the bridge and step inside the palace.</p>
+          <dl>
+            <div><dt>W A S D / Arrow keys</dt><dd>Walk</dd></div>
+            <div><dt>Drag / Touch drag</dt><dd>Look around</dd></div>
+            <div><dt>Scroll</dt><dd>Walk forward or back</dd></div>
+            <div><dt>Day / Dusk / Night</dt><dd>Change the light</dd></div>
+          </dl>
+          <button class="done" type="submit">Back to the garden</button>
+        </form>
+      </dialog>
+      <dialog id="audio-dialog" aria-labelledby="audio-title">
+        <form method="dialog">
+          <button class="close" aria-label="Close audio settings">×</button>
+          <h2 id="audio-title">Garden sound</h2>
+          <p>An original synthesized piano accompanies the garden birds and breeze. You can choose a local recording instead.</p>
+          <label class="sound-field">Piano volume <input id="music-volume" type="range" min="0" max="100" value="48" /></label>
+          <label class="sound-field">Nature volume <input id="nature-volume" type="range" min="0" max="100" value="55" /></label>
+          <label class="sound-field">Choose a piano recording <input id="music-file" type="file" accept="audio/*" /></label>
+          <p id="music-status" aria-live="polite">Garden piano · synthesized</p>
+          <button id="original-music" type="button" class="done">Use garden piano</button>
+          <p class="audio-credit">Bird recording by <a href="https://commons.wikimedia.org/wiki/File:Birds_chirping_in_a_garden.ogg" target="_blank" rel="noopener noreferrer">Akum20 · CC0</a></p>
+          <button class="done" type="submit">Done</button>
+        </form>
+      </dialog>
+      <dialog id="retreat-dialog" aria-labelledby="retreat-title" aria-describedby="retreat-description">
+        <div class="retreat-panel">
+          <p class="retreat-kicker">Rainwater Bench</p>
+          <h2 id="retreat-title">The Rain House</h2>
+          <p id="retreat-description">A quiet cabin across the lake. Drag to look around.</p>
+          <div class="retreat-actions">
+            <button id="rain-sound" type="button" aria-pressed="false">Nature sound off</button>
+            <button id="stand-bench" type="button">Stand up</button>
+          </div>
+        </div>
+      </dialog>
+      <div id="fallback" hidden>This garden needs WebGL. Please enable hardware acceleration or try a WebGL-capable browser.</div>
+      <div id="announcement" class="sr-only" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
