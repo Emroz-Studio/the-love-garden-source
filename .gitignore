@@ -5,3 +5,8 @@ dist/
 
 .vercel/
 .env*
+
+# Local media exports and downloaded recordings
+reels/
+/*.m4a
+/public/audio/*.m4a
