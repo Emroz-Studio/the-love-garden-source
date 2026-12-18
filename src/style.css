@@ -282,3 +282,9 @@ dialog dd { margin: 0; }
   .welcome-details { margin-top: 12px; }
   .welcome-enter { margin-top: 12px; }
 }
+#app:has(#welcome-dialog[open]) > :is(.topbar, .studio-credit, .location, .bottom-bar, .touch-controls) {
+  visibility: hidden;
+}
+.welcome-more { margin-top: 13px; color: #e9dfc9; font-size: 13px; }
+.welcome-more summary { cursor: pointer; color: #f5d99f; width: fit-content; }
+#welcome-dialog .welcome-more p { margin-top: 8px; color: #e9dfc9; font-size: 13px; line-height: 1.45; }
